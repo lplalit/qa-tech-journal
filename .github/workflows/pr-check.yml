@@ -1,0 +1,31 @@
+name: PR check
+
+on:
+  pull_request:
+    paths:
+      - "tech-blog/**"
+      - ".github/workflows/**"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: tech-blog/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r tech-blog/requirements.txt
+
+      - name: Build site (fails on broken links or config errors)
+        working-directory: tech-blog
+        env:
+          NO_MKDOCS_2_WARNING: "1"
+        run: mkdocs build --strict
