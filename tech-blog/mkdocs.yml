@@ -1,0 +1,64 @@
+site_name: QA Tech Journal
+site_description: Technical studies on quality engineering, AI-driven development, and testing.
+site_author: Lalit Pathsariya
+site_url: https://lplalit.github.io/qa-tech-journal/
+
+repo_name: lplalit/qa-tech-journal
+repo_url: https://github.com/lplalit/qa-tech-journal
+edit_uri: edit/main/tech-blog/docs/
+
+copyright: Content licensed under CC BY 4.0. Code samples licensed under MIT.
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.top
+    - navigation.tracking
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+
+nav:
+  - Home: index.md
+  - Engineering Trust in the Age of Agentic AI: engineering-trust-agentic-ai.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        # Renders ```mermaid blocks as diagrams
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+plugins:
+  - search
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/lplalit
